@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction — Cloud-Based Federated Learning</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">
+            <span class="brand-badge">FL-HEALTH</span>
+            <span>Smart Healthcare Federated Learning</span>
+        </a>
+        <div class="nav-links">
+            <a href="/index.html">Dashboard</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/training.html">Training Rounds</a>
+            <a href="/analytics.html">Analytics</a>
+            <a href="/prediction.html" class="active">Diabetes Prediction</a>
+        </div>
+        <div class="nav-user">
+            <span id="navUsername">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Clinical Diabetes Prediction (Global Federated Model)</h1>
+                <p class="page-subtitle">Submit patient diagnostic biomarkers to compute real-time diabetes risk using the aggregated FedAvg global model.</p>
+            </div>
+            <div class="action-group">
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillPatientPreset('high')">
+                    Load High-Risk Sample
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillPatientPreset('low')">
+                    Load Low-Risk Sample
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillPatientPreset('borderline')">
+                    Load Borderline Sample
+                </button>
+            </div>
+        </div>
+
+        <div id="predictionAlert" class="alert"></div>
+
+        <div class="grid-2">
+            <!-- Patient Clinical Input Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Patient Diagnostic Biomarkers (Pima Features)</h2>
+                    <span class="badge badge-info">8 Clinical Inputs</span>
+                </div>
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientIdentifier">Patient Reference ID</label>
+                            <input type="text" id="patientIdentifier" value="PT-2026-001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pregnancies">Pregnancies (Count)</label>
+                            <input type="number" id="pregnancies" value="6" min="0" max="25" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="glucose">Plasma Glucose (mg/dL)</label>
+                            <input type="number" id="glucose" value="148" min="0" max="350" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bloodPressure">Diastolic Blood Pressure (mm Hg)</label>
+                            <input type="number" id="bloodPressure" value="72" min="0" max="250" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="skinThickness">Triceps Skinfold Thickness (mm)</label>
+                            <input type="number" id="skinThickness" value="35" min="0" max="120" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="insulin">2-Hour Serum Insulin (mu U/ml)</label>
+                            <input type="number" id="insulin" value="168" min="0" max="1000" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bmi">Body Mass Index (BMI, kg/m²)</label>
+                            <input type="number" id="bmi" value="33.6" min="0" max="90" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="diabetesPedigreeFunction">Diabetes Pedigree Function</label>
+                            <input type="number" id="diabetesPedigreeFunction" value="0.627" min="0" max="5" step="0.001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Patient Age (Years)</label>
+                            <input type="number" id="age" value="50" min="1" max="120" step="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="predictBtn" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 8px;">
+                        Run Global Federated Model Prediction
+                    </button>
+                </form>
+            </div>
+
+            <!-- Global Model Prediction Output -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Global Federated Model Inference Result</h2>
+                    <span class="badge badge-info" id="predModelBadge">Global FedAvg Model</span>
+                </div>
+
+                <div id="predictionResultPlaceholder" style="padding: 36px 16px; text-align: center; color: #64748b;">
+                    Submit patient biomarkers on the left to compute real-time diabetes probability using the aggregated global model.
+                </div>
+
+                <div id="predictionResultPanel" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 0.82rem; color: #64748b; text-transform: uppercase; font-weight: 600;">Predicted Outcome</div>
+                            <div id="resOutcomeLabel" style="font-size: 1.5rem; font-weight: 700;">—</div>
+                        </div>
+                        <span id="resRiskBadge" class="badge">—</span>
+                    </div>
+
+                    <div style="margin: 14px 0;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600;">
+                            <span>Predicted Diabetes Probability</span>
+                            <span id="resProbText">0%</span>
+                        </div>
+                        <div class="prob-bar-outer">
+                            <div id="resProbBar" class="prob-bar-inner" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-banner" id="resClinicalNote" style="margin-bottom: 14px;"></div>
+
+                    <div style="font-size: 0.84rem; color: #475569; margin-bottom: 12px;">
+                        <strong>Global Model Provenance:</strong>
+                        Round #<span id="resModelRound">—</span> &bull;
+                        Trained across hospitals: <strong id="resModelHospitals">—</strong>
+                    </div>
+
+                    <h3 style="font-size: 0.92rem; margin-bottom: 8px;">Log-Odds Feature Contributions (Scaled Biomarker &times; Global Weight)</h3>
+                    <div id="resContributions" style="font-size: 0.83rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Predictions Audit Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Global Model Predictions</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Glucose</th>
+                            <th>BMI</th>
+                            <th>Age</th>
+                            <th>Pedigree</th>
+                            <th>Prediction</th>
+                            <th>Probability</th>
+                            <th>Risk Level</th>
+                            <th>Model Round</th>
+                        </tr>
+                    </thead>
+                    <tbody id="predictionHistoryBody">
+                        <tr><td colspan="9">Loading prediction log...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Cloud-Based Federated Learning for Smart Healthcare &bull; Flower (FedAvg) + Scikit-Learn + Spring Boot + PostgreSQL
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/prediction.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management — Cloud-Based Federated Learning</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">
+            <span class="brand-badge">FL-HEALTH</span>
+            <span>Smart Healthcare Federated Learning</span>
+        </a>
+        <div class="nav-links">
+            <a href="/index.html">Dashboard</a>
+            <a href="/hospitals.html" class="active">Hospitals</a>
+            <a href="/training.html">Training Rounds</a>
+            <a href="/analytics.html">Analytics</a>
+            <a href="/prediction.html">Diabetes Prediction</a>
+        </div>
+        <div class="nav-user">
+            <span id="navUsername">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Hospital Registration &amp; Node Governance</h1>
+                <p class="page-subtitle">Register new hospitals, approve or suspend institutions, and manage their independent Flower client processes.</p>
+            </div>
+            <button class="btn btn-outline" onclick="loadHospitals()">Refresh List</button>
+        </div>
+
+        <div id="hospitalAlert" class="alert"></div>
+
+        <!-- Dynamic Onboarding Registration Form -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Register New Hospital Node (Dynamic Onboarding)</h2>
+                <button type="button" class="btn btn-outline btn-sm" onclick="prefillHospitalD()">
+                    Pre-fill Hospital D (Demo Onboarding)
+                </button>
+            </div>
+            <form id="registerHospitalForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hospitalCode">Hospital Code</label>
+                        <input type="text" id="hospitalCode" placeholder="e.g. HOSP-D" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalName">Hospital Name</label>
+                        <input type="text" id="hospitalName" placeholder="e.g. Hospital D (Narayana Smart Clinic)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">City / State</label>
+                        <input type="text" id="location" placeholder="e.g. Coimbatore, Tamil Nadu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Clinical Admin Email</label>
+                        <input type="email" id="contactEmail" placeholder="e.g. fl-node-d@narayanaclinic.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPort">Flower Client Port</label>
+                        <input type="number" id="clientPort" placeholder="9094" min="1024" max="65535" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="datasetPath">Local Isolated Dataset Path</label>
+                        <input type="text" id="datasetPath" placeholder="data/hospitals/hospital_d.csv" required>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 12px;">
+                    <span class="page-subtitle">
+                        Note: Registration sets status to <strong>PENDING</strong> and does not pretend a Flower client process is running. After approval, launch its Flower client node before selecting it for training.
+                    </span>
+                    <button type="submit" class="btn btn-primary">Register Hospital</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Hospital Directory Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Registered Hospitals &amp; Flower Client Processes</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Name &amp; Location</th>
+                            <th>Approval Status</th>
+                            <th>Flower Client Status</th>
+                            <th>Dataset &amp; Samples</th>
+                            <th>Round Selection</th>
+                            <th>Governance &amp; Node Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hospitalsTableBody">
+                        <tr><td colspan="7">Loading hospitals...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Cloud-Based Federated Learning for Smart Healthcare &bull; Flower (FedAvg) + Scikit-Learn + Spring Boot + PostgreSQL
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/hospitals.js"></script>
+</body>
+</html>

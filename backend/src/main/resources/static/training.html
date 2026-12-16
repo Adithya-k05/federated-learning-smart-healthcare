@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Coordinator — Cloud-Based Federated Learning</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">
+            <span class="brand-badge">FL-HEALTH</span>
+            <span>Smart Healthcare Federated Learning</span>
+        </a>
+        <div class="nav-links">
+            <a href="/index.html">Dashboard</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/training.html" class="active">Training Rounds</a>
+            <a href="/analytics.html">Analytics</a>
+            <a href="/prediction.html">Diabetes Prediction</a>
+        </div>
+        <div class="nav-user">
+            <span id="navUsername">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Federated Learning Round Coordinator (Flower FedAvg)</h1>
+                <p class="page-subtitle">Manually select approved &amp; connected hospitals for each round and trigger genuine Federated Averaging.</p>
+            </div>
+            <div class="action-group">
+                <button class="btn btn-outline btn-sm" onclick="selectPreset(['HOSP-A','HOSP-B','HOSP-C'])">
+                    Preset 1: Select A, B, C
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="selectPreset(['HOSP-A','HOSP-C','HOSP-D'])">
+                    Preset 2: Select A, C, D (Exclude B)
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="loadTrainingPage()">Refresh</button>
+            </div>
+        </div>
+
+        <div id="trainingAlert" class="alert"></div>
+
+        <div class="grid-2">
+            <!-- Left: Hospital Participation Selection -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">1. Select Participating Hospitals</h2>
+                    <span class="badge badge-info">Mandatory Governance Check</span>
+                </div>
+                <p class="page-subtitle" style="margin-bottom: 14px;">
+                    Only hospitals that are <strong>APPROVED</strong> and have an <strong>ONLINE</strong> Flower client process can be selected. Unselected hospitals are strictly excluded from the training round.
+                </p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Participate</th>
+                                <th>Hospital</th>
+                                <th>Approval</th>
+                                <th>Client Status</th>
+                                <th>Samples</th>
+                            </tr>
+                        </thead>
+                        <tbody id="selectionTableBody">
+                            <tr><td colspan="5">Loading hospitals...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: Flower FedAvg Configuration & Execution -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">2. Configure &amp; Start Flower FedAvg Round</h2>
+                    <span class="badge badge-approved">Logistic Regression</span>
+                </div>
+                <form id="startTrainingForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="numSubRounds">FedAvg Aggregation Iterations</label>
+                            <input type="number" id="numSubRounds" value="3" min="1" max="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="localEpochs">Local Hospital Epochs</label>
+                            <input type="number" id="localEpochs" value="2" min="1" max="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cReg">L2 Regularization (C)</label>
+                            <input type="number" id="cReg" value="1.0" step="0.1" min="0.01" max="100" required>
+                        </div>
+                    </div>
+
+                    <div class="privacy-banner" style="margin-bottom: 16px;">
+                        <strong>Currently Selected Cohort:</strong>
+                        <span id="selectedCohortText">None</span>
+                    </div>
+
+                    <button type="submit" id="startRoundBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.96rem;">
+                        Start Federated Learning Training Round
+                    </button>
+                </form>
+
+                <!-- Latest Round Execution Output -->
+                <div id="roundResultBox" style="display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+                    <h3 style="font-size: 1rem; margin-bottom: 8px;">Latest Round Execution Summary</h3>
+                    <div id="roundResultContent" style="font-size: 0.88rem; color: #334155;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Round History Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Executed Federated Training Rounds</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Round #</th>
+                            <th>Status</th>
+                            <th>Algorithm</th>
+                            <th>Participating Hospitals</th>
+                            <th>Aggregated Samples</th>
+                            <th>Test Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainingRoundsBody">
+                        <tr><td colspan="10">Loading rounds...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Cloud-Based Federated Learning for Smart Healthcare &bull; Flower (FedAvg) + Scikit-Learn + Spring Boot + PostgreSQL
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/training.js"></script>
+</body>
+</html>

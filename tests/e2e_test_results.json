@@ -1,0 +1,251 @@
+{
+  "allPassed": true,
+  "totalTests": 16,
+  "passedTests": 16,
+  "results": [
+    {
+      "testId": "T01",
+      "name": "Authentic Pima Indians Diabetes Dataset Stratified Partitioning",
+      "status": "PASS",
+      "passed": true,
+      "details": "Total source records=768, sum of 5 disjoint partitions=768 (HOSP-A=153, HOSP-B=154, HOSP-C=153, HOSP-D=154, TEST=154), zeroOverlap=True"
+    },
+    {
+      "testId": "T02",
+      "name": "Independent Hospital Flower Client Processes (A, B, C) Startup",
+      "status": "PASS",
+      "passed": true,
+      "details": "HOSP-A(port 9091, PID 8873), HOSP-B(port 9092, PID 8891), HOSP-C(port 9093, PID 8909) online"
+    },
+    {
+      "testId": "T03",
+      "name": "Backend & Static Web Dashboard Startup on Port 8080",
+      "status": "PASS",
+      "passed": true,
+      "details": "Listening at http://localhost:8080"
+    },
+    {
+      "testId": "T04",
+      "name": "Frontend Static Pages Served Directly by Backend",
+      "status": "PASS",
+      "passed": true,
+      "details": "Verified 8/8 HTML/CSS/JS static resources on port 8080"
+    },
+    {
+      "testId": "T05",
+      "name": "Admin Authentication & Protected API Authorization",
+      "status": "PASS",
+      "passed": true,
+      "details": "Unauthenticated GET /api/dashboard/summary -> 401; Bad password -> 401; Valid admin login -> 200 (ROLE_ADMIN)"
+    },
+    {
+      "testId": "T06",
+      "name": "Initial Hospital Registry & Live Connection Verification",
+      "status": "PASS",
+      "passed": true,
+      "details": "Total=3, Approved=3, Online=3"
+    },
+    {
+      "testId": "T07",
+      "name": "Federated Learning Round 1 (Hospitals A, B, C) & FedAvg Aggregation",
+      "status": "PASS",
+      "passed": true,
+      "details": "Round #1 COMPLETED: Participants=['HOSP-A', 'HOSP-B', 'HOSP-C'], Samples=460, Test Accuracy=0.7922, Precision=0.7750, Recall=0.5741, F1=0.6596, Loss=0.4788"
+    },
+    {
+      "testId": "T08",
+      "name": "Dynamic Hospital D Registration (Does Not Pretend Client Is Online or Approved)",
+      "status": "PASS",
+      "passed": true,
+      "details": "HOSP-D registered (id=4): approvalStatus=PENDING, connectionStatus=OFFLINE, selectedForRound=False"
+    },
+    {
+      "testId": "T09",
+      "name": "Governance Rule Enforcement: Pending Hospital Cannot Be Selected",
+      "status": "PASS",
+      "passed": true,
+      "details": "Attempt to select PENDING HOSP-D rejected with HTTP 409: Only APPROVED hospitals can be selected for training. Current status: PENDING"
+    },
+    {
+      "testId": "T10",
+      "name": "Governance Rule 1: Admin Approval Does Not Automatically Enable Participation",
+      "status": "PASS",
+      "passed": true,
+      "details": "HOSP-D approved: approvalStatus=APPROVED, selectedForRound=False, connectionStatus=OFFLINE"
+    },
+    {
+      "testId": "T11",
+      "name": "Governance Rule 2: Approved Hospital Without Running Flower Client Cannot Participate",
+      "status": "PASS",
+      "passed": true,
+      "details": "Attempt to select OFFLINE HOSP-D rejected with HTTP 409: Cannot select HOSP-D because its Flower client process is OFFLINE. Start its client node first."
+    },
+    {
+      "testId": "T12",
+      "name": "Hospital D Independent Flower Client Process Onboarding (Port 9094)",
+      "status": "PASS",
+      "passed": true,
+      "details": "HOSP-D client started on port 9094 (PID 8984, localSampleCount=154)"
+    },
+    {
+      "testId": "T13",
+      "name": "Hospital Suspension Enforcement & Unselected Exclusion Setup",
+      "status": "PASS",
+      "passed": true,
+      "details": "Suspended HOSP-B selection rejected with HTTP 409; HOSP-B then re-approved with selectedForRound=False"
+    },
+    {
+      "testId": "T14",
+      "name": "Federated Learning Round 2 (A, C, D Selected; Hospital B Strictly Excluded)",
+      "status": "PASS",
+      "passed": true,
+      "details": "Round #2 COMPLETED: Participants=['HOSP-A', 'HOSP-C', 'HOSP-D'] (Samples=460). HOSP-B client verified untouched in Round #2 (lastRound=1); HOSP-D participated in Round #2 (lastRound=2). Global Test Accuracy=0.7727, F1=0.6154"
+    },
+    {
+      "testId": "T15",
+      "name": "Global Federated Model Diabetes Prediction (High-Risk & Low-Risk Patients)",
+      "status": "PASS",
+      "passed": true,
+      "details": "High-Risk Patient -> Diabetic (Positive) (prob=63.8%, modelRound=2); Low-Risk Patient -> Non-Diabetic (Negative) (prob=5.04%, modelRound=2)"
+    },
+    {
+      "testId": "T16",
+      "name": "Analytics & Per-Round Hospital Participation History Verification",
+      "status": "PASS",
+      "passed": true,
+      "details": "Verified 2 training rounds and 6 participation records (3 in Round #1 [A,B,C] + 3 in Round #2 [A,C,D])"
+    }
+  ],
+  "round1Metrics": {
+    "id": 1,
+    "roundNumber": 1,
+    "status": "COMPLETED",
+    "aggregationAlgorithm": "FedAvg",
+    "numSubRounds": 3,
+    "localEpochs": 2,
+    "participatingCount": 3,
+    "totalSamples": 460,
+    "accuracy": 0.7922,
+    "precisionScore": 0.775,
+    "recallScore": 0.5741,
+    "f1Score": 0.6596,
+    "loss": 0.4788,
+    "trueNegatives": 91,
+    "falsePositives": 9,
+    "falseNegatives": 23,
+    "truePositives": 31,
+    "durationSeconds": 0.595,
+    "modelWeightsJson": "{\"coefficients\": {\"Pregnancies\": 0.222413, \"Glucose\": 1.148674, \"BloodPressure\": -0.096382, \"SkinThickness\": 0.140486, \"Insulin\": 0.03859, \"BMI\": 0.447727, \"DiabetesPedigreeFunction\": 0.247333, \"Age\": 0.288256}, \"intercept\": -0.837364}",
+    "startedAt": "2026-11-01T13:49:02.835278+00:00",
+    "completedAt": "2026-11-01T13:49:11.093447+00:00",
+    "participatingHospitals": [
+      "HOSP-A",
+      "HOSP-B",
+      "HOSP-C"
+    ]
+  },
+  "round2Metrics": {
+    "id": 2,
+    "roundNumber": 2,
+    "status": "COMPLETED",
+    "aggregationAlgorithm": "FedAvg",
+    "numSubRounds": 3,
+    "localEpochs": 2,
+    "participatingCount": 3,
+    "totalSamples": 460,
+    "accuracy": 0.7727,
+    "precisionScore": 0.7568,
+    "recallScore": 0.5185,
+    "f1Score": 0.6154,
+    "loss": 0.4812,
+    "trueNegatives": 91,
+    "falsePositives": 9,
+    "falseNegatives": 26,
+    "truePositives": 28,
+    "durationSeconds": 0.677,
+    "modelWeightsJson": "{\"coefficients\": {\"Pregnancies\": 0.260591, \"Glucose\": 1.104809, \"BloodPressure\": -0.051973, \"SkinThickness\": 0.003365, \"Insulin\": -0.029952, \"BMI\": 0.604708, \"DiabetesPedigreeFunction\": 0.234948, \"Age\": 0.062265}, \"intercept\": -0.844263}",
+    "startedAt": "2026-11-01T13:49:22.007116+00:00",
+    "completedAt": "2026-11-01T13:49:30.089411+00:00",
+    "participatingHospitals": [
+      "HOSP-A",
+      "HOSP-C",
+      "HOSP-D"
+    ]
+  },
+  "highRiskPrediction": {
+    "prediction": 1,
+    "predictionLabel": "Diabetic (Positive)",
+    "probability": 0.638,
+    "probabilityPercent": 63.8,
+    "riskLevel": "MODERATE / BORDERLINE RISK",
+    "clinicalRecommendation": "Borderline metabolic risk profile. Recommend lifestyle monitoring and follow-up oral glucose tolerance testing.",
+    "modelRoundNumber": 2,
+    "modelUpdatedAt": "2026-11-01T13:49:30.089411+00:00",
+    "participatingHospitalsInModel": [
+      "HOSP-A",
+      "HOSP-C",
+      "HOSP-D"
+    ],
+    "featureContributions": {
+      "Pregnancies": 0.1709,
+      "Glucose": 0.9387,
+      "BloodPressure": 0.0031,
+      "SkinThickness": 0.0021,
+      "Insulin": -0.0123,
+      "BMI": 0.0929,
+      "DiabetesPedigreeFunction": 0.1229,
+      "Age": 0.0927
+    },
+    "inputFeatures": {
+      "Pregnancies": 6.0,
+      "Glucose": 148.0,
+      "BloodPressure": 72.0,
+      "SkinThickness": 35.0,
+      "Insulin": 168.0,
+      "BMI": 33.6,
+      "DiabetesPedigreeFunction": 0.627,
+      "Age": 50.0
+    },
+    "recordId": 1,
+    "patientIdentifier": "PT-TEST-HIGH",
+    "timestamp": "2026-11-01T13:49:35.797719+00:00"
+  },
+  "lowRiskPrediction": {
+    "prediction": 0,
+    "predictionLabel": "Non-Diabetic (Negative)",
+    "probability": 0.0504,
+    "probabilityPercent": 5.04,
+    "riskLevel": "LOW RISK",
+    "clinicalRecommendation": "Low predicted probability of diabetes onset based on current clinical biomarkers.",
+    "modelRoundNumber": 2,
+    "modelUpdatedAt": "2026-11-01T13:49:30.089411+00:00",
+    "participatingHospitalsInModel": [
+      "HOSP-A",
+      "HOSP-C",
+      "HOSP-D"
+    ],
+    "featureContributions": {
+      "Pregnancies": -0.2137,
+      "Glucose": -1.3036,
+      "BloodPressure": 0.0291,
+      "SkinThickness": -0.0001,
+      "Insulin": 0.0153,
+      "BMI": -0.5244,
+      "DiabetesPedigreeFunction": -0.0837,
+      "Age": -0.0099
+    },
+    "inputFeatures": {
+      "Pregnancies": 1.0,
+      "Glucose": 85.0,
+      "BloodPressure": 66.0,
+      "SkinThickness": 29.0,
+      "Insulin": 94.0,
+      "BMI": 26.6,
+      "DiabetesPedigreeFunction": 0.351,
+      "Age": 31.0
+    },
+    "recordId": 2,
+    "patientIdentifier": "PT-TEST-LOW",
+    "timestamp": "2026-11-01T13:49:41.220015+00:00"
+  }
+}

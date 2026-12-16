@@ -1,0 +1,26 @@
+# Local environments and build output
+.venv/
+__pycache__/
+*.py[cod]
+target/
+build/
+dist/
+
+# Runtime data and logs
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+fl_engine/models/hospital_pids.json
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

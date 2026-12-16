@@ -1,0 +1,8 @@
+# Python dependencies for Cloud-Based Federated Learning for Smart Healthcare
+# Compatible with Python 3.10 - 3.12 on Windows 10/11 (CPU-only, lightweight)
+numpy>=1.26.0,<2.2.0
+pandas>=2.1.0,<2.3.0
+scipy>=1.11.0,<1.16.0
+scikit-learn>=1.4.0,<1.7.0
+flwr>=1.8.0,<2.0.0
+requests>=2.31.0

@@ -1,0 +1,133 @@
+{
+  "modelType": "Federated Logistic Regression (FedAvg)",
+  "framework": "Flower (flwr) + Scikit-Learn",
+  "roundNumber": 1,
+  "updatedAt": "2026-12-16T19:19:57.727083+00:00",
+  "featureNames": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "zeroImputeColumns": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "coefficients": {
+    "Pregnancies": 0.212209,
+    "Glucose": 1.078521,
+    "BloodPressure": -0.068742,
+    "SkinThickness": 0.133626,
+    "Insulin": 0.063537,
+    "BMI": 0.42414,
+    "DiabetesPedigreeFunction": 0.236779,
+    "Age": 0.273961
+  },
+  "intercept": -0.824019,
+  "scalerMean": [
+    3.778261,
+    121.626087,
+    72.723913,
+    29.369565,
+    135.028261,
+    32.546522,
+    0.462809,
+    32.841304
+  ],
+  "scalerVar": [
+    11.472571,
+    963.499319,
+    144.438993,
+    83.232987,
+    6481.327462,
+    47.020988,
+    0.098453,
+    132.833511
+  ],
+  "scalerScale": [
+    3.387118,
+    31.040285,
+    12.018277,
+    9.123211,
+    80.506692,
+    6.857185,
+    0.313772,
+    11.525342
+  ],
+  "imputeMedians": {
+    "Glucose": 116.3348,
+    "BloodPressure": 72.3348,
+    "SkinThickness": 29.0,
+    "Insulin": 120.3174,
+    "BMI": 32.4493
+  },
+  "rawParameters": [
+    [
+      [
+        0.21220904821923198,
+        1.0785210288981903,
+        -0.06874157825037738,
+        0.13362580965593612,
+        0.06353655552028341,
+        0.42413969770546417,
+        0.23677896585580305,
+        0.27396110666006274
+      ]
+    ],
+    [
+      -0.8240192845779828
+    ],
+    [
+      3.7782608695652184,
+      121.62608695652173,
+      72.72391304347826,
+      29.36956521739131,
+      135.02826086956526,
+      32.546521739130434,
+      0.462808695652174,
+      32.84130434782609
+    ],
+    [
+      11.47257088846881,
+      963.4993194706996,
+      144.43899338374297,
+      83.23298676748584,
+      6481.327462192816,
+      47.02098790170133,
+      0.09845307209829868,
+      132.83351134215502
+    ],
+    [
+      116.33478260869566,
+      72.33478260869566,
+      29.000000000000007,
+      120.31739130434786,
+      32.44934782608697
+    ]
+  ],
+  "participatingHospitals": [
+    "HOSP-A",
+    "HOSP-B",
+    "HOSP-C"
+  ],
+  "totalTrainingSamples": 460,
+  "evaluationMetrics": {
+    "accuracy": 0.7987,
+    "precision": 0.7805,
+    "recall": 0.5926,
+    "f1Score": 0.6737,
+    "loss": 0.4813,
+    "trueNegatives": 91,
+    "falsePositives": 9,
+    "falseNegatives": 22,
+    "truePositives": 32,
+    "sampleCount": 154
+  }
+}

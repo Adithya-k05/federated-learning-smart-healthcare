@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Cloud-Based Federated Learning for Smart Healthcare</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">
+            <span class="brand-badge">FL-HEALTH</span>
+            <span>Smart Healthcare Federated Learning</span>
+        </a>
+        <div class="nav-links">
+            <a href="/index.html" class="active">Dashboard</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/training.html">Training Rounds</a>
+            <a href="/analytics.html">Analytics</a>
+            <a href="/prediction.html">Diabetes Prediction</a>
+        </div>
+        <div class="nav-user">
+            <span id="navUsername">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Federated Learning System Overview</h1>
+                <p class="page-subtitle">Real-time hospital node status, Flower FedAvg training progress, and global diabetes model evaluation.</p>
+            </div>
+            <div class="action-group">
+                <button class="btn btn-outline" onclick="loadDashboard()">Refresh Status</button>
+                <a href="/training.html" class="btn btn-primary">Launch Training Round</a>
+            </div>
+        </div>
+
+        <div id="dashboardAlert" class="alert"></div>
+
+        <!-- Hospital & Round KPIs -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Registered Hospitals</div>
+                <div class="kpi-value" id="kpiTotalHospitals">0</div>
+                <div class="kpi-sub">Simulated clinical institutions</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Approved Hospitals</div>
+                <div class="kpi-value" id="kpiApprovedHospitals">0</div>
+                <div class="kpi-sub">Authorized by administrator</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pending Approval</div>
+                <div class="kpi-value" id="kpiPendingHospitals">0</div>
+                <div class="kpi-sub">Awaiting admin review</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Online Flower Clients</div>
+                <div class="kpi-value" id="kpiOnlineHospitals">0</div>
+                <div class="kpi-sub">Active local training nodes</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Current Training Round</div>
+                <div class="kpi-value" id="kpiCurrentRound">0</div>
+                <div class="kpi-sub">Global FedAvg model version</div>
+            </div>
+        </div>
+
+        <!-- Global Model Metrics -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Global Federated Model Metrics (Evaluated on Held-Out Test Dataset)</h2>
+                <span class="badge badge-info" id="globalModelBadge">Awaiting Round 1</span>
+            </div>
+            <div class="kpi-grid" style="margin-bottom: 0;">
+                <div class="kpi-card">
+                    <div class="kpi-label">Global Accuracy</div>
+                    <div class="kpi-value" id="metricAccuracy">—</div>
+                    <div class="kpi-sub">Test Set (154 Patients)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Global Precision</div>
+                    <div class="kpi-value" id="metricPrecision">—</div>
+                    <div class="kpi-sub">Positive predictive value</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Global Recall</div>
+                    <div class="kpi-value" id="metricRecall">—</div>
+                    <div class="kpi-sub">Sensitivity on diabetic cases</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Global F1-Score</div>
+                    <div class="kpi-value" id="metricF1">—</div>
+                    <div class="kpi-sub">Harmonic mean</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Global Log-Loss</div>
+                    <div class="kpi-value" id="metricLoss">—</div>
+                    <div class="kpi-sub">Cross-entropy loss</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registered Hospital Nodes Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Registered Hospital Nodes & Live Flower Client Status</h2>
+                <a href="/hospitals.html" class="btn btn-outline btn-sm">Manage Hospitals</a>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Hospital Name</th>
+                            <th>Location</th>
+                            <th>Approval Status</th>
+                            <th>Flower Client Status</th>
+                            <th>Local Dataset</th>
+                            <th>Patient Records</th>
+                            <th>Selected for Round</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardHospitalsBody">
+                        <tr><td colspan="8">Loading hospital nodes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="privacy-banner">
+                <strong>Privacy &amp; Security Architecture Notice:</strong>
+                Raw patient records remain strictly isolated inside each hospital's local CSV partition and are never transmitted to the central server or stored in PostgreSQL. Only Logistic Regression parameter updates are aggregated via Flower Federated Averaging (FedAvg). Note that baseline Federated Learning does not guarantee complete theoretical privacy against gradient/model inversion; Differential Privacy (DP-SGD) and Secure Aggregation are optional cryptographic extensions, and this academic system does not claim automatic HIPAA or GDPR certification.
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Cloud-Based Federated Learning for Smart Healthcare &bull; Flower (FedAvg) + Scikit-Learn + Spring Boot + PostgreSQL
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

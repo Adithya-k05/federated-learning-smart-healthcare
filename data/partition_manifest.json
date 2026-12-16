@@ -1,0 +1,55 @@
+{
+  "sourceDataset": "UCI / Kaggle Pima Indians Diabetes Database",
+  "totalSourceRecords": 768,
+  "partitionStrategy": "Stratified IID (Non-Overlapping)",
+  "randomSeed": 42,
+  "zeroOverlapVerified": true,
+  "zeroDuplicationVerified": true,
+  "partitions": {
+    "TEST": {
+      "file": "data\\test\\test_data.csv",
+      "recordCount": 154,
+      "positiveDiabetesCount": 54,
+      "negativeDiabetesCount": 100,
+      "positiveRatio": 0.3506,
+      "sha256": "05fb56efd9c31b749abb61030ac400e04f2948bb9969ddba69e787929167f8f3",
+      "sourceRowIndicesHash": "02d618ced9537d8d"
+    },
+    "HOSP-A": {
+      "file": "data\\hospitals\\hospital_a.csv",
+      "recordCount": 153,
+      "positiveDiabetesCount": 53,
+      "negativeDiabetesCount": 100,
+      "positiveRatio": 0.3464,
+      "sha256": "953cdd1f6c12ad14b38121060f38ef1e77990fb3cd7dd1367329562aa1ee0890",
+      "sourceRowIndicesHash": "35cc7e79e43cac52"
+    },
+    "HOSP-B": {
+      "file": "data\\hospitals\\hospital_b.csv",
+      "recordCount": 154,
+      "positiveDiabetesCount": 54,
+      "negativeDiabetesCount": 100,
+      "positiveRatio": 0.3506,
+      "sha256": "ae5ca6d5a72b89f95cbd18152c4335f0aa03f36c47aa81016d5077bbd00d3a6f",
+      "sourceRowIndicesHash": "7769bdc277275d64"
+    },
+    "HOSP-C": {
+      "file": "data\\hospitals\\hospital_c.csv",
+      "recordCount": 153,
+      "positiveDiabetesCount": 53,
+      "negativeDiabetesCount": 100,
+      "positiveRatio": 0.3464,
+      "sha256": "e40f9c1944b518b91901243e539dbc44ce617354118babb8c9cc760669be1d56",
+      "sourceRowIndicesHash": "ef9c048f47b42d55"
+    },
+    "HOSP-D": {
+      "file": "data\\hospitals\\hospital_d.csv",
+      "recordCount": 154,
+      "positiveDiabetesCount": 54,
+      "negativeDiabetesCount": 100,
+      "positiveRatio": 0.3506,
+      "sha256": "66ad2224868b71f597c04dd0b2720889af556ef2f6633822f50ca8bb583f18f1",
+      "sourceRowIndicesHash": "04fc97709cf610d3"
+    }
+  }
+}

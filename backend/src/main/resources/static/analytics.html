@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics — Cloud-Based Federated Learning</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/index.html" class="navbar-brand">
+            <span class="brand-badge">FL-HEALTH</span>
+            <span>Smart Healthcare Federated Learning</span>
+        </a>
+        <div class="nav-links">
+            <a href="/index.html">Dashboard</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/training.html">Training Rounds</a>
+            <a href="/analytics.html" class="active">Analytics</a>
+            <a href="/prediction.html">Diabetes Prediction</a>
+        </div>
+        <div class="nav-user">
+            <span id="navUsername">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Global Model Evaluation &amp; Participation Analytics</h1>
+                <p class="page-subtitle">Accuracy, Precision, Recall, F1-Score progression on the 154-patient held-out test set and per-hospital participation audit log.</p>
+            </div>
+            <button class="btn btn-outline" onclick="loadAnalytics()">Refresh Analytics</button>
+        </div>
+
+        <div id="analyticsAlert" class="alert"></div>
+
+        <!-- Latest Global Metrics KPIs -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Global Accuracy</div>
+                <div class="kpi-value" id="anAccuracy">—</div>
+                <div class="kpi-sub">Correct classifications</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Global Precision</div>
+                <div class="kpi-value" id="anPrecision">—</div>
+                <div class="kpi-sub">TP / (TP + FP)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Global Recall</div>
+                <div class="kpi-value" id="anRecall">—</div>
+                <div class="kpi-sub">TP / (TP + FN)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Global F1-Score</div>
+                <div class="kpi-value" id="anF1">—</div>
+                <div class="kpi-sub">Balanced F-measure</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Confusion Matrix (Test Set)</div>
+                <div class="kpi-value" id="anConfusion" style="font-size: 1.15rem; margin-top: 12px;">—</div>
+                <div class="kpi-sub">TN / FP / FN / TP</div>
+            </div>
+        </div>
+
+        <!-- Visual Chart of Metrics Across Rounds -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Global Model Performance Across Training Rounds</h2>
+                <span class="badge badge-info">HTML5 Canvas Visualization</span>
+            </div>
+            <canvas id="metricsCanvas" width="1150" height="280" style="width: 100%; max-height: 280px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;"></canvas>
+        </div>
+
+        <!-- Hospital Participation Audit Log -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Hospital Participation History (Per-Round Local vs. Global Audit)</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Round #</th>
+                            <th>Hospital Code</th>
+                            <th>Hospital Name</th>
+                            <th>Local Patient Samples</th>
+                            <th>Local Train Accuracy</th>
+                            <th>Local Precision</th>
+                            <th>Local Recall</th>
+                            <th>Local F1-Score</th>
+                            <th>Local Loss</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participationHistoryBody">
+                        <tr><td colspan="10">Loading participation history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        Cloud-Based Federated Learning for Smart Healthcare &bull; Flower (FedAvg) + Scikit-Learn + Spring Boot + PostgreSQL
+    </footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/analytics.js"></script>
+</body>
+</html>
